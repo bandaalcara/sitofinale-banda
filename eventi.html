@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -7,7 +6,21 @@
 
 <title>Eventi | Corpo Bandistico Municipale “G. Verdi”</title>
 <meta name="theme-color" content="#14263D">
-<meta name="description" content="Eventi, concerti e archivio storico del Corpo Bandistico Municipale G. Verdi di Alcara Li Fusi.">
+<meta name="description" content="Eventi, concerti e archivio storico del Corpo Bandistico Municipale G. Verdi di Alcara li Fusi.">
+
+<!-- ICONA DELLA SCHEDA -->
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<link rel="apple-touch-icon" href="logo.jpeg">
+
+<!-- ANTEPRIMA SU WHATSAPP E FACEBOOK -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Eventi | Corpo Bandistico Municipale “G. Verdi”">
+<meta property="og:description" content="Concerti e manifestazioni della Banda di Alcara li Fusi.">
+<!-- Per la foto nell'anteprima: scrivi l'indirizzo completo del sito e togli i segni di commento
+<meta property="og:url" content="https://INDIRIZZO-DEL-SITO/eventi.html">
+<meta property="og:image" content="https://INDIRIZZO-DEL-SITO/logo.jpeg">
+-->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,9 +36,10 @@
   --cream: #F5F1E8;
   --cream-dark: #EAE3D5;
   --burgundy: #642F3C;
+  --burgundy-light: #7D3E4E;
   --white: #FFFFFF;
   --text: #303B43;
-  --muted: #747B7C;
+  --muted: #5F6668;
   --border: #DDD8CD;
   --shadow: 0 18px 45px rgba(16,32,53,.10);
 }
@@ -50,7 +64,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+h1,h2,h3,h4 {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 500;
   line-height: 1.2;
@@ -79,12 +93,11 @@ header {
   z-index: 100;
   background: rgba(20,38,61,.97);
   backdrop-filter: blur(12px);
-  color: white;
   border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
 .header-inner {
-  width: 90%;
+  width: 94%;
   max-width: 1450px;
   min-height: 82px;
   margin: auto;
@@ -94,52 +107,55 @@ header {
   gap: 25px;
 }
 
-.logo-link {
+.logo {
   display: flex;
   align-items: center;
   gap: 12px;
   color: white;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
-.logo-img {
+.logo img {
   width: 49px;
   height: 49px;
-  object-fit: contain;
+  flex-shrink: 0;
   border-radius: 50%;
+  object-fit: contain;
   background: white;
   padding: 3px;
 }
 
 .logo-text {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 19px;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: .5px;
   font-weight: 600;
-  letter-spacing: 1px;
+  max-width: 15em;
 }
 
 .logo-text small {
   display: block;
   color: var(--gold-light);
   font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-top: 1px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 2px;
 }
 
 nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px 21px;
+  gap: 6px 18px;
 }
 
 nav a {
   color: #E8EDF2;
-  font-size: 11px;
-  letter-spacing: .8px;
+  font-size: 12px;
   text-transform: uppercase;
+  letter-spacing: .6px;
   transition: color .25s;
   white-space: nowrap;
 }
@@ -151,462 +167,85 @@ nav a.active {
 
 .mobile-menu {
   display: none;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.35);
-  color: white;
-  padding: 9px 13px;
-  font-family: inherit;
-  cursor: pointer;
-  font-size: 12px;
 }
 
-/* HERO BLU - STILE SCUOLA DI MUSICA */
+/* APERTURA */
+.hero { background: linear-gradient(135deg, var(--navy-deep), var(--navy) 65%, var(--navy-soft)); color: white; text-align: center; padding: 75px 0 65px; }
+.hero h1 { font-size: clamp(40px,6vw,70px); margin-bottom: 18px; }
+.hero p { max-width: 680px; margin: auto; color: #E4E8ED; font-size: 18px; }
+.hero .eyebrow { color: var(--gold-light); }
+.eyebrow { color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+button { font: inherit; }
 
-.hero {
-  position: relative;
-  min-height: 460px;
-  background: linear-gradient(135deg, var(--navy-deep), var(--navy-soft));
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-  isolation: isolate;
-  border-bottom: 3px solid var(--gold);
-}
+/* INDICE DEGLI ANNI */
+.indice { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 28px; background: var(--cream-dark); padding: 14px 5%; }
+.indice a { color: var(--navy); font-weight: 700; font-size: 13px; padding: 6px 0; }
+.indice a:hover { color: var(--burgundy); }
 
-.hero::before {
-  content: "G. VERDI";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(100px, 22vw, 260px);
-  font-weight: 700;
-  letter-spacing: 12px;
-  white-space: nowrap;
-  color: rgba(255,255,255,.025);
-  pointer-events: none;
-}
+/* ELENCO */
+.elenco { max-width: 960px; padding: 55px 0 80px; }
+.intro { text-align: center; font-size: 17px; color: var(--muted); max-width: 700px; margin: 0 auto; }
+.anno > h2 { display: flex; align-items: center; gap: 20px; color: var(--navy); font-size: clamp(30px,5vw,42px); margin: 50px 0 22px; }
+.intro-anno { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+.dettagli .nota { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+.anno > h2::after { content: ""; flex: 1; height: 1px; background: var(--gold); }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(197,166,107,.32);
-  pointer-events: none;
-}
+/* SCHEDA EVENTO */
+.evento { border: 1px solid var(--border); border-top: 3px solid var(--gold); background: white; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(16,32,53,.06); }
+summary { display: grid; grid-template-columns: 190px minmax(0,1fr); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: #FBF9F4; }
+summary:focus-visible { outline: 3px solid var(--gold); }
+.copertina { width: 100%; height: 100%; min-height: 220px; max-height: 260px; object-fit: contain; background: var(--cream); padding: 8px; }
+.video { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--navy); color: var(--gold-light); font-size: 40px; }
+.video small { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+.riassunto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 22px 26px; }
+.data { color: var(--burgundy); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.evento h3 { color: var(--navy); font-size: 25px; margin: 8px 0 10px; }
+.sintesi { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.apri { margin-top: 16px; padding: 10px 18px; background: var(--navy); color: white; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.apri::after { content: "Leggi tutto ▼"; }
+details[open] .apri::after { content: "Chiudi ▲"; }
+details[open] summary { border-bottom: 1px solid var(--border); }
 
-.hero-content {
-  width: min(850px, 88%);
-  padding: 70px 0;
-}
+/* CONTENUTO APERTO */
+.dettagli { padding: 28px; }
+.dettagli p, .dettagli li { font-size: 16px; line-height: 1.85; }
+.dettagli p { margin-bottom: 14px; }
+.dettagli ul { padding-left: 22px; margin-bottom: 16px; }
+.dettagli p a { color: var(--burgundy); font-weight: 700; }
+.dettagli h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 21px; color: var(--navy); margin: 30px 0 14px; }
+.dettagli .sottotitolo { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; color: var(--burgundy); }
+.event-author, .firma { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 18px; color: var(--muted); font-size: 14px; font-style: italic; }
+.griglia { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 10px; margin-top: 20px; }
+.foto { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); border: 1px solid var(--border); cursor: zoom-in; }
+.foto img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
+.foto:hover img { transform: scale(1.04); }
+.video-box { aspect-ratio: 16 / 9; background: var(--navy-deep); margin-top: 20px; }
+.video-box iframe { width: 100%; height: 100%; border: 0; }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.bottone { display: inline-block; padding: 11px 18px; border: 1px solid var(--navy); background: var(--navy); color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+.bottone.chiaro { background: white; color: var(--navy); border-color: var(--gold); }
+.bottone:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
 
-.hero-label {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  color: var(--gold-light);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-
-.hero-label::before,
-.hero-label::after {
-  content: "";
-  width: 45px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-size: clamp(48px,7vw,78px);
-  margin-bottom: 20px;
-  letter-spacing: -1.5px;
-}
-
-.hero p {
-  max-width: 650px;
-  margin: auto;
-  font-size: 16px;
-  color: #E4E8ED;
-  line-height: 1.9;
-}
-
-.hero-bottom {
-  margin-top: 30px;
-  color: var(--gold-light);
-  font-family: 'Playfair Display',serif;
-  font-style: italic;
-  font-size: 18px;
-}
-
-/* INTRO E ANNI */
-
-.intro-section {
-  background: var(--white);
-  padding: 85px 0 75px;
-}
-
-.section-label {
-  color: var(--burgundy);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 14px;
-}
-
-.section-title {
-  color: var(--navy);
-  font-size: clamp(34px,4.5vw,52px);
-  margin-bottom: 20px;
-}
-
-.intro-text {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-  max-width: 800px;
-}
-
-.year-links {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 24px;
-  margin-top: 48px;
-}
-
-.year-link-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 235px;
-  padding: 32px 30px;
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--gold);
-  overflow: hidden;
-  transition: transform .3s, box-shadow .3s, background .3s;
-}
-
-.year-link-card::after {
-  content: "";
-  position: absolute;
-  width: 125px;
-  height: 125px;
-  border: 1px solid rgba(197,166,107,.25);
-  border-radius: 50%;
-  right: -48px;
-  bottom: -60px;
-  transition: transform .3s;
-}
-
-.year-link-card:hover {
-  transform: translateY(-7px);
-  box-shadow: var(--shadow);
-  background: #FBF9F4;
-}
-
-.year-link-card:hover::after {
-  transform: scale(1.2);
-}
-
-.year-link-card strong {
-  display: block;
-  color: var(--navy);
-  font-family: 'Playfair Display',serif;
-  font-size: clamp(43px,5vw,58px);
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.year-link-card span {
-  display: block;
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 13px;
-}
-
-.year-link-card i {
-  display: inline-block;
-  align-self: flex-start;
-  color: var(--burgundy);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-top: 25px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--gold);
-}
-
-/* ARCHIVIO */
-
-.archive {
-  background: var(--cream);
-  padding: 85px 0 100px;
-}
-
-.archive-heading {
-  margin-bottom: 55px;
-}
-
-.archive-heading p {
-  color: var(--muted);
-  max-width: 700px;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.archive-year {
-  margin-bottom: 75px;
-}
-
-.archive-year-heading {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: 30px;
-}
-
-.archive-year-heading h2 {
-  color: var(--navy);
-  font-size: 43px;
-  white-space: nowrap;
-}
-
-.archive-year-heading::after {
-  content: "";
-  height: 1px;
-  background: var(--gold);
-  flex: 1;
-}
-
-/* EVENTI A DUE COLONNE */
-
-.events-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.event-card {
-  background: white;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 28px rgba(16,32,53,.055);
-  min-width: 0;
-  overflow: hidden;
-}
-
-.event-content {
-  padding: 28px;
-}
-
-.event-date {
-  color: var(--burgundy);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 10px;
-}
-
-.event-card h3 {
-  color: var(--navy);
-  font-size: 25px;
-  line-height: 1.3;
-  margin-bottom: 18px;
-}
-
-.event-card p {
-  color: #606765;
-  font-size: 14px;
-  line-height: 1.85;
-  margin-bottom: 14px;
-}
-
-.event-card ul {
-  padding-left: 20px;
-  color: #606765;
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 12px 0 20px;
-}
-
-.event-card li {
-  margin-bottom: 7px;
-}
-
-.event-author {
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 12px;
-  font-style: italic;
-  line-height: 1.8;
-}
-
-.event-link {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--burgundy);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-}
-
-.event-link:hover {
-  color: var(--navy);
-}
-
-/* GALLERIE - MINIATURE UNIFORMI */
-
-.event-gallery {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 12px;
-  padding: 0 24px 25px;
-}
-
-.gallery-button {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 190px;
-  min-width: 0;
-  padding: 5px;
-  border: 1px solid var(--border);
-  background: #F5F1E8;
-  cursor: zoom-in;
-  overflow: hidden;
-}
-
-.gallery-button img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: contain;
-  object-position: center;
-  background: #F5F1E8;
-  transition: transform .25s;
-}
-
-.gallery-button:hover img {
-  transform: scale(1.035);
-}
-
-/* CARD LARGA */
-
-.event-card.full {
-  grid-column: 1 / -1;
-}
-
-/* LIGHTBOX */
-
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(5,12,20,.96);
-  align-items: center;
-  justify-content: center;
-  padding: 65px 75px;
-}
-
-.lightbox.open {
-  display: flex;
-}
-
-.lightbox-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-
-.lightbox img {
-  max-width: 100%;
-  max-height: 83vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.lightbox-close,
-.lightbox-arrow {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.3);
-  color: white;
-  cursor: pointer;
-}
-
-.lightbox-close {
-  top: 17px;
-  right: 22px;
-  width: 45px;
-  height: 45px;
-  font-size: 29px;
-}
-
-.lightbox-arrow {
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 58px;
-  font-size: 32px;
-}
-
-.lightbox-prev {
-  left: 15px;
-}
-
-.lightbox-next {
-  right: 15px;
-}
-
-.lightbox-position {
-  position: absolute;
-  bottom: 17px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #DCE5EC;
-  font-size: 12px;
-}
+/* FOTO INGRANDITA */
+#lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 16px 10px; background: rgba(10,23,39,.97); align-items: center; justify-content: center; gap: 10px; }
+#lightbox[open] { display: flex; }
+#lightbox figure { min-width: 0; }
+#lightbox img { max-width: 100%; max-height: 80vh; margin: auto; }
+#lightbox figcaption { color: var(--gold-light); }
+#lightbox button { flex-shrink: 0; width: 42px; height: 42px; border: 1px solid var(--gold); background: var(--navy); color: var(--gold-light); font-size: 20px; cursor: pointer; }
+#lightbox .chiudi { position: absolute; top: 12px; right: 12px; z-index: 2; }
 
 /* FOOTER */
 
 footer {
   background: var(--navy-deep);
   color: #AAB7C5;
-  text-align: center;
   padding: 35px 5%;
-  font-size: 11px;
+  text-align: center;
+  font-size: 13px;
   line-height: 2;
-  border-top: 2px solid var(--gold);
 }
 
 footer strong {
@@ -623,195 +262,138 @@ footer strong {
   margin: 15px auto;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:1050px) {
-  nav {
-    gap: 10px 12px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
-  .event-gallery {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .year-links {
-    gap: 16px;
-  }
-
-  .year-link-card {
-    padding: 27px 23px;
-    min-height: 220px;
-  }
+footer p:last-child {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #8E9EAF;
 }
 
-@media(max-width:850px) {
+/* ANIMAZIONI (attive solo se JavaScript funziona) */
+
+.anim .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.anim .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim .music-card.reveal.visible {
+  transition: opacity .8s ease, transform .3s ease,
+              background .3s, border-color .3s;
+}
+
+.anim .music-card.reveal.visible:hover {
+  transform: translateY(-6px);
+}
+
+/* RESPONSIVE */
+
+/* Menu a pulsante: telefoni, tablet e schermi piccoli */
+@media(max-width:1279px) {
   .header-inner {
     width: 90%;
-    flex-wrap: wrap;
     padding: 13px 0;
+    flex-wrap: wrap;
+    gap: 0 12px;
   }
 
-  .mobile-menu {
-    display: block;
+  .logo {
+    flex: 1 1 0;
   }
 
-  nav {
-    display: none;
+  .header-inner nav {
     width: 100%;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: flex-start;
     gap: 0;
     padding: 8px 0 15px;
   }
 
-  nav.open {
-    display: flex;
-  }
-
   nav a {
     width: 100%;
-    padding: 10px 0;
-    font-size: 11px;
+    padding: 11px 0;
+    font-size: 14px;
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
 
-  .hero {
-    min-height: 430px;
+  /* Senza JavaScript il menu resta aperto e non segue lo scorrimento */
+  header {
+    position: static;
   }
 
-  .events-grid {
-    grid-template-columns: 1fr;
+  .menu-js header {
+    position: sticky;
   }
 
-  .event-card.full {
-    grid-column: auto;
+  .menu-js .mobile-menu {
+    display: block;
+    flex-shrink: 0;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 9px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
   }
 
-  .year-links {
-    grid-template-columns: 1fr;
-    gap: 17px;
+  .menu-js .header-inner nav {
+    display: none;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
   }
 
-  .year-link-card {
-    min-height: 190px;
-    padding: 28px 30px;
-  }
-
-  .year-link-card strong {
-    font-size: 48px;
+  .menu-js .header-inner nav.open {
+    display: flex;
   }
 }
 
+@media(max-width:1279px) {
+  nav.indice a { width: auto; border: 0; font-size: 13px; padding: 6px 0; }
+}
+
+@media(max-width:650px) {
+  summary { grid-template-columns: 1fr; }
+  .copertina { height: 240px; }
+  .video { min-height: 150px; height: 150px; }
+  .riassunto { padding: 18px; }
+  .evento h3 { font-size: 22px; }
+  .dettagli { padding: 18px; }
+  .griglia { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
 @media(max-width:520px) {
-  .container {
-    width: 90%;
-  }
+  .logo img { width: 43px; height: 43px; }
+  .logo-text { font-size: 13px; }
+  .logo-text small { font-size: 10px; letter-spacing: 1px; }
+}
 
-  .logo-img {
-    width: 43px;
-    height: 43px;
-  }
-
-  .logo-text {
-    font-size: 16px;
-  }
-
-  .hero {
-    min-height: 420px;
-  }
-
-  .hero::after {
-    inset: 12px;
-  }
-
-  .hero h1 {
-    font-size: clamp(42px,10vw,58px);
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .hero-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-  }
-
-  .intro-section,
-  .archive {
-    padding: 65px 0;
-  }
-
-  .year-link-card {
-    min-height: 180px;
-    padding: 25px;
-  }
-
-  .year-link-card strong {
-    font-size: 46px;
-  }
-
-  .event-content {
-    padding: 22px;
-  }
-
-  .event-gallery {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 9px;
-    padding: 0 15px 18px;
-  }
-
-  .gallery-button {
-    height: 155px;
-  }
-
-  .lightbox {
-    padding: 55px 48px 65px;
-  }
-
-  .lightbox-arrow {
-    top: auto;
-    bottom: 10px;
-    transform: none;
-    width: 42px;
-    height: 42px;
-  }
-
-  .lightbox-prev {
-    left: 15px;
-  }
-
-  .lightbox-next {
-    right: 15px;
-  }
-
-  .lightbox img {
-    max-height: calc(100% - 65px);
-  }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { transition-duration: .01ms !important; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
   <div class="header-inner">
 
-    <a class="logo-link" href="index.html" aria-label="Torna alla Home">
-      <img class="logo-img" src="logo.jpeg" alt="Logo Corpo Bandistico Municipale G. Verdi">
+    <a class="logo" href="index.html" aria-label="Torna alla Home">
+      <img src="logo.jpeg" alt="Logo Corpo Bandistico Municipale G.&nbsp;Verdi">
       <span class="logo-text">
-        G. VERDI
+        CORPO BANDISTICO MUNICIPALE
         <small>ALCARA LI FUSI · 1911</small>
       </span>
     </a>
 
-    <button class="mobile-menu" id="menuButton"
+    <button class="mobile-menu" id="menuButton" type="button"
             aria-expanded="false" aria-controls="mainNav">
       MENU ☰
     </button>
@@ -830,152 +412,303 @@ footer strong {
   </div>
 </header>
 
-<!-- HERO -->
+<main>
 
 <section class="hero">
-
-  <div class="hero-content">
-    <div class="hero-label">1911 – Oggi</div>
-
+  <div class="container">
+    <div class="eyebrow">1911 – Oggi</div>
     <h1>Eventi e Concerti</h1>
-
     <p>
       Manifestazioni, concerti, incontri e momenti indimenticabili.
-      La storia del Corpo Bandistico Municipale “G. Verdi”
+      La storia del Corpo Bandistico Municipale “G.&nbsp;Verdi”
       attraverso la musica e le esperienze condivise.
     </p>
-
-    <div class="hero-bottom">
-      Oltre un secolo di musica e tradizione.
-    </div>
   </div>
 </section>
 
-<!-- INTRO -->
+<nav class="indice" aria-label="Eventi per anno">
+  <a href="#anno-2026">2026</a>
+  <a href="#anno-2016">2016</a>
+  <a href="#anno-2015">2015</a>
+  <a href="#anno-2014">2014</a>
+  <a href="#anno-2011">2011</a>
+  <a href="#anno-1991">1991</a>
+  <a href="#anno-80">80° anniversario</a>
+</nav>
 
-<section class="intro-section">
-  <div class="container">
+<!-- COME AGGIUNGERE UN EVENTO
+     Copia un blocco intero, da <article class="evento" ...> fino a </article>,
+     incollalo nell'anno giusto e cambia: id (unico, senza spazi), copertina,
+     data, titolo, sintesi, testo e foto (con un data-gruppo nuovo).
+     Per un anno nuovo copia anche la <section class="anno"> e aggiungi
+     la voce nell'indice qui sopra. -->
 
-    <div class="section-label">Il nostro percorso</div>
-    <h2 class="section-title">Gli eventi negli anni</h2>
+<div class="container elenco">
+<p class="intro">
+  Ogni concerto e ogni manifestazione rappresentano una pagina della nostra
+  storia. Tocca un evento per leggere il racconto e guardare le fotografie.
+</p>
 
-    <p class="intro-text">
-      Ogni concerto e ogni manifestazione rappresentano una pagina
-      della nostra storia. In questo archivio raccogliamo fotografie,
-      racconti e testimonianze delle attività del Corpo Bandistico
-      Municipale “G. Verdi” di Alcara Li Fusi.
-    </p>
+<!-- ===== 2026 ===== -->
+<section class="anno" id="anno-2026">
+<h2>2026</h2>
+<p class="intro-anno">Dalle grandi pagine della musica operistica agli appuntamenti dedicati alla tradizione bandistica, ripercorriamo gli eventi che hanno accompagnato il nostro 2026.</p>
 
-    <div class="year-links">
-
-      <a class="year-link-card" href="eventi/2026.html">
-        <strong>2026</strong>
-        <span>Concerti e manifestazioni</span>
-        <i>Scopri gli eventi →</i>
-      </a>
-
-      <a class="year-link-card" href="eventi/2025.html">
-        <strong>2025</strong>
-        <span>Musica, tradizione e condivisione</span>
-        <i>Scopri gli eventi →</i>
-      </a>
-
-      <a class="year-link-card" href="eventi/2024.html">
-        <strong>2024</strong>
-        <span>Le iniziative dell'anno</span>
-        <i>Scopri gli eventi →</i>
-      </a>
-
+<article class="evento" id="la-banda-a-teatro-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%206.png" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">1 Gennaio 2026</span>
+        <h3>La Banda a Teatro</h3>
+        <span class="sintesi">Concerto di Capodanno con la grande musica operistica.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Grande musica operistica italiana e d'Oltralpe</p>
+<p>Un concerto totalmente dedicato alla grande musica Operistica Italiana e d'Oltralpe: immergendoci in un'atmosfera senza tempo, vivremo nella loro versione per Orchestra di Fiati l'appassionata storia d'amore tra Alfredo e Violetta, protagonisti de "La Traviata", raccontata dai suoni vellutati dei Solisti e di tutta la Banda.</p>
+<p>L'Opera di Verdi, l'esplosività della "Norma", l'intensità del "Barbiere di Siviglia", la tensione scenica di "Masquerade" sono solo una parte del ricco programma proposto dal M° M. Saccone e dal nostro Corpo Bandistico.</p>
+<p>A rendere ancora più speciale l'appuntamento è stata la partecipazione dei bambini della Scuola di Musica, protagonisti di un momento musicale che ha dato spazio al talento e all'entusiasmo delle nuove generazioni.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%206.png" data-gruppo="la-banda-a-teatro-2026"><img src="eventi/2026%206.png" alt="Locandina del concerto La Banda a Teatro" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://www.facebook.com/bandamunicipalealcara/posts/pfbid02V7qXbeutR5pfK3nKNDy5S2Xv1Rw9xuXuYA2oyfW9aVQoPM6ZrWTv9a7K5L7EaifWl" target="_blank" rel="noopener noreferrer">Guarda il post su Facebook ↗</a><a class="bottone chiaro" href="musica.html">Scopri la Scuola di Musica →</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
     </div>
-  </div>
+  </details>
+</article>
+
+<article class="evento" id="demena-brass-quintet-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%207.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">1 Agosto 2026</span>
+        <h3>Dèmena Brass Quintet</h3>
+        <span class="sintesi">Musica nel cuore dei Nebrodi, ad Acqua Fridda.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Musica nel cuore dei Nebrodi</p>
+<p>Nella splendida cornice di Acqua Fridda, il Dèmena Brass Quintet ha portato la sua musica nel cuore dei Nebrodi.</p>
+<p>Una giornata speciale, in cui la musica si è incontrata con la natura, regalando a tutti i presenti un'esperienza fatta di emozioni, bellezza e condivisione.</p>
+<p>Un luogo suggestivo, un'atmosfera unica e la musica a fare da filo conduttore.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%207.jpg" data-gruppo="demena-brass-quintet-2026"><img src="eventi/2026%207.jpg" alt="Dèmena Brass Quintet ad Acqua Fridda" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://www.facebook.com/bandamunicipalealcara/posts/pfbid02yV63YqzeJd4WPTubj4smfs7YnXnPYZrStihii86aCmG15EiSDziEqEbr6ariLm6Pl" target="_blank" rel="noopener noreferrer">Guarda il post su Facebook ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="evento" id="histoire-du-soldat-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%205.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">14 Agosto 2026</span>
+        <h3>L’Histoire du Soldat</h3>
+        <span class="sintesi">Di Igor Stravinskij.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Di Igor Stravinskij</p>
+<p>Un progetto impegnativo, nato dalla passione e dalla voglia di sperimentare, che ci ha regalato una serata che porteremo con noi a lungo.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%205.jpg" data-gruppo="histoire-du-soldat-2026"><img src="eventi/2026%205.jpg" alt="L&#x27;Histoire du Soldat di Igor Stravinskij" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://www.facebook.com/bandamunicipalealcara/posts/pfbid0XRQKfyVX5mXoKowGVQkLhLjyezTQxv1Dp8AiDDmScwE6QsvT8V4TgNm4Fgiv6dzHl" target="_blank" rel="noopener noreferrer">Guarda il post su Facebook ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="evento" id="oltre-l-orizzonte-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%204.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">16 Agosto 2026 · 115° Anniversario</span>
+        <h3>Oltre l'orizzonte</h3>
+        <span class="sintesi">Il consueto appuntamento del 16 agosto, nel 115° anniversario.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Il consueto appuntamento della sera del 16 agosto</p>
+<p>Un viaggio attraverso luoghi lontani, culture diverse e atmosfere senza tempo, dove ogni nota diventa una nuova direzione e ogni melodia ci porta un po’ più lontano.</p>
+<p>Quest’anno, però, il viaggio assume un significato ancora più speciale: 115 anni di storia ci separano da quel 1911 in cui iniziò il cammino della nostra Banda.</p>
+<p>Un cammino fatto di musica, tradizione, passione e generazioni che, ancora oggi, continuano a suonare insieme.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%204.jpg" data-gruppo="oltre-l-orizzonte-2026"><img src="eventi/2026%204.jpg" alt="Concerto Oltre l&#x27;orizzonte" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="evento" id="ciak-si-suona-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%203.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">20 Agosto 2026</span>
+        <h3>Ciak si suona</h3>
+        <span class="sintesi">Gli allievi della Scuola di Musica protagonisti.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Gli allievi della Scuola di Musica protagonisti</p>
+<p>Un appuntamento dedicato ai giovani allievi e alla passione per la musica da film, raccontato nella sezione dedicata alla Scuola di Musica del Corpo Bandistico Municipale “G.&nbsp;Verdi”.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%203.jpg" data-gruppo="ciak-si-suona-2026"><img src="eventi/2026%203.jpg" alt="Ciak si suona - Gli allievi della Scuola di Musica" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone chiaro" href="musica.html#attivita">Leggi l'articolo nella Scuola di Musica →</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="evento" id="sulle-note-del-ricordo-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">23 Agosto 2026</span>
+        <h3>Sulle note del Ricordo</h3>
+        <span class="sintesi">Concerto in memoria di Gaetano Patroniti.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Concerto in memoria di Gaetano Patroniti</p>
+<p>Un tributo toccante e vibrante alla memoria del Maestro Gaetano Patroniti, reso indimenticabile dalla straordinaria maestria del Maestro Marco Gironi — suo allievo e musicista di grande spessore — e di tutti gli artisti che hanno condiviso il palco con lui, unendo il talento a un profondo legame umano e artistico.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026.jpg" data-gruppo="sulle-note-del-ricordo-2026"><img src="eventi/2026.jpg" alt="Concerto Sulle note del Ricordo - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/2026%201.jpg" data-gruppo="sulle-note-del-ricordo-2026"><img src="eventi/2026%201.jpg" alt="Concerto Sulle note del Ricordo - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/2026%202.jpg" data-gruppo="sulle-note-del-ricordo-2026"><img src="eventi/2026%202.jpg" alt="Concerto Sulle note del Ricordo - foto 3" loading="lazy"></a>
+</div>
+<p class="nota">L'album completo è disponibile sulla nostra pagina Facebook.</p>
+      <div class="azioni">
+        <a class="bottone" href="https://www.facebook.com/bandamunicipalealcara/posts/pfbid02us5QR7e33k3u52WuJYWA1Y87gQBRtiqgmKTdCYkqEyVRk34hG4boru8wVoqXm95ul" target="_blank" rel="noopener noreferrer">Guarda tutte le foto su Facebook ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="evento" id="festa-delle-bande-2026">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/2026%208.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">26 Settembre 2026</span>
+        <h3>II Edizione – Festa delle Bande</h3>
+        <span class="sintesi">II edizione, in ricordo di Marco Oriti.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p class="sottotitolo">Musica, tradizione e memoria ad Alcara li Fusi</p>
+<p>Il 26 settembre 2026, Alcara li Fusi torna a riempirsi di musica, tradizione e memoria.</p>
+<p>Il Corpo Bandistico Municipale “G.&nbsp;Verdi” di Alcara li Fusi, insieme all’Associazione Musicale “G.&nbsp;Verdi” di Galati Mamertino e all’Associazione Musicale “A. Toscanini” di Capo d’Orlando, si ritroverà per la II edizione della Festa delle Bande, un appuntamento nato per celebrare la musica bandistica e, soprattutto, per custodire il ricordo di Marco Oriti.</p>
+<div class="griglia">
+<a class="foto" href="eventi/2026%208.jpg" data-gruppo="festa-delle-bande-2026"><img src="eventi/2026%208.jpg" alt="Locandina della seconda edizione della Festa delle Bande" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
 </section>
 
-<!-- ARCHIVIO -->
+<!-- ===== 2016 ===== -->
+<section class="anno" id="anno-2016">
+<h2>2016</h2>
 
-<section class="archive">
-<div class="container">
-
-  <div class="archive-heading">
-    <div class="section-label">La nostra memoria</div>
-    <h2 class="section-title">Archivio storico</h2>
-    <p>
-      Un percorso attraverso alcuni degli appuntamenti più significativi
-      della Banda, dal passato fino ai giorni nostri.
-    </p>
-  </div>
-
-  <!-- 2016 -->
-
-  <div class="archive-year">
-
-    <div class="archive-year-heading">
-      <h2>2016</h2>
-    </div>
-
-    <div class="events-grid">
-
-      <article class="event-card full">
-
-        <div class="event-content">
-
-          <div class="event-date">1 gennaio 2016 · Concerto di Capodanno</div>
-
-          <h3>Ad Alcara Li Fusi si apre il 2016 con il tradizionale Concerto di Capodanno</h3>
-
-          <p>
+<article class="evento" id="capodanno-2016">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/locandinacapodanno.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">1 gennaio 2016 · Concerto di Capodanno</span>
+        <h3>Ad Alcara li Fusi si apre il 2016 con il tradizionale Concerto di Capodanno</h3>
+        <span class="sintesi">Il 2016 si apre con il tradizionale concerto nella Chiesa di Maria SS. Assunta.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
             Anche quest'anno, con immensa soddisfazione, il nuovo anno 2016
-            ad Alcara Li Fusi è stato inaugurato dal Corpo
+            ad Alcara li Fusi è stato inaugurato dal Corpo
             <a href="https://www.facebook.com/Corpo-Bandistico-Municipale-di-Alcara-Li-Fusi-900014306721896/"
                target="_blank" rel="noopener noreferrer"
-               style="color:var(--burgundy);font-weight:700;">
-              Bandistico Municipale “G. Verdi”
+              >
+              Bandistico Municipale “G.&nbsp;Verdi”
             </a>
-            con il patrocinio del Comune di Alcara Li Fusi.
+            con il patrocinio del Comune di Alcara li Fusi.
           </p>
-
-          <p>
+<p>
             Il concerto si è svolto presso una gremita Chiesa di Maria SS. Assunta.
           </p>
-
-          <p>
+<p>
             Ha visto coinvolti i 17 emozionati allievi della scuola di musica
             della banda, che si sono aggiunti alla rappresentanza femminile
             di quest'ultima, nell'esibizione di 4 brani natalizi, diretti
             dai maestri Andrea Restifo e Santino Santoro, entrambi insegnanti
             della locale scuola di musica.
           </p>
-
-          <p>
+<p>
             Subito dopo si sono esibiti Alex Faraci (sax), Elia Pirronello
             (trombone a tiro) e Giuseppe Calanni Macchio (tromba), studenti
-            al Conservatorio, nel brano “La forza del destino” di G. Verdi.
+            al Conservatorio, nel brano “La forza del destino” di G.&nbsp;Verdi.
           </p>
-
-          <p>
+<p>
             Di seguito si è esibito il giovane e bravo gruppo dei BisAcuti,
             che hanno deliziato la platea con “Jingle Bells Rock” e la
             colonna sonora de “Il gladiatore”.
           </p>
-
-          <p>
+<p>
             Poi è arrivato il turno dell'esibizione di tutta la banda,
             diretta dal maestro Michele Saccone, che nel corso del primo
             brano “Gabriel's Oboe” ha anche suonato il sax soprano.
           </p>
-
-          <p>
+<p>
             Inoltre, la banda si è cimentata in 4 brani in cui spiccavano
             altrettanti bravi solisti:
           </p>
-
-          <ul>
+<ul>
             <li>M° Santino Santoro (Eufonio) in “Rondò” di Mozart;</li>
             <li>M° Andrea Restifo (Corno) in “Grand Air Variè” di L. Langlois, arr. di P. Presti;</li>
             <li>Giuseppe Calanni Macchio (Tromba) in “Variations sur le Carnaval de Venice”, arr. di D. Hunsberger;</li>
             <li>Alex Faraci in “Nuit” (for Symphonic band) di N. Ortolano.</li>
           </ul>
-
-          <p>
+<p>
             Infine, il maestro Saccone ha ringraziato tutti i componenti
             della Banda e chi aveva permesso la realizzazione della serata
             e ha chiamato a parlare chi ha dato il patrocinio per la
@@ -984,382 +717,493 @@ footer strong {
             di un radioso futuro, augurando al contempo a tutta la comunità
             un buon 2016 che inizia sotto i migliori auspici.
           </p>
-
-          <div class="event-author">
+<div class="event-author">
             Articolo scritto il 21/01/2016 da: <strong>Antonina Vaneria</strong>.<br>
             Locandina realizzata da: <strong>Antonina Vaneria</strong>.<br>
             Foto dell'evento di: <strong>Alessandra Calcò</strong>.
           </div>
-
-        </div>
-
-        <div id="gallery2016" class="event-gallery"></div>
-
-      </article>
-
+<div class="griglia">
+<a class="foto" href="eventi/locandinacapodanno.jpg" data-gruppo="capodanno-2016"><img src="eventi/locandinacapodanno.jpg" alt="Concerto di Capodanno 2016 - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/254643_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/254643_orig.jpg" alt="Concerto di Capodanno 2016 - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/281103_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/281103_orig.jpg" alt="Concerto di Capodanno 2016 - foto 3" loading="lazy"></a>
+<a class="foto" href="eventi/658748_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/658748_orig.jpg" alt="Concerto di Capodanno 2016 - foto 4" loading="lazy"></a>
+<a class="foto" href="eventi/1542657_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/1542657_orig.jpg" alt="Concerto di Capodanno 2016 - foto 5" loading="lazy"></a>
+<a class="foto" href="eventi/1696327_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/1696327_orig.jpg" alt="Concerto di Capodanno 2016 - foto 6" loading="lazy"></a>
+<a class="foto" href="eventi/1738303_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/1738303_orig.jpg" alt="Concerto di Capodanno 2016 - foto 7" loading="lazy"></a>
+<a class="foto" href="eventi/1936885_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/1936885_orig.jpg" alt="Concerto di Capodanno 2016 - foto 8" loading="lazy"></a>
+<a class="foto" href="eventi/2058060_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/2058060_orig.jpg" alt="Concerto di Capodanno 2016 - foto 9" loading="lazy"></a>
+<a class="foto" href="eventi/2574501_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/2574501_orig.jpg" alt="Concerto di Capodanno 2016 - foto 10" loading="lazy"></a>
+<a class="foto" href="eventi/2793652_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/2793652_orig.jpg" alt="Concerto di Capodanno 2016 - foto 11" loading="lazy"></a>
+<a class="foto" href="eventi/2888337_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/2888337_orig.jpg" alt="Concerto di Capodanno 2016 - foto 12" loading="lazy"></a>
+<a class="foto" href="eventi/2980743_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/2980743_orig.jpg" alt="Concerto di Capodanno 2016 - foto 13" loading="lazy"></a>
+<a class="foto" href="eventi/3398054_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/3398054_orig.jpg" alt="Concerto di Capodanno 2016 - foto 14" loading="lazy"></a>
+<a class="foto" href="eventi/3418086_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/3418086_orig.jpg" alt="Concerto di Capodanno 2016 - foto 15" loading="lazy"></a>
+<a class="foto" href="eventi/3461745_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/3461745_orig.jpg" alt="Concerto di Capodanno 2016 - foto 16" loading="lazy"></a>
+<a class="foto" href="eventi/3472053_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/3472053_orig.jpg" alt="Concerto di Capodanno 2016 - foto 17" loading="lazy"></a>
+<a class="foto" href="eventi/3869317_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/3869317_orig.jpg" alt="Concerto di Capodanno 2016 - foto 18" loading="lazy"></a>
+<a class="foto" href="eventi/4252582_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/4252582_orig.jpg" alt="Concerto di Capodanno 2016 - foto 19" loading="lazy"></a>
+<a class="foto" href="eventi/4985912_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/4985912_orig.jpg" alt="Concerto di Capodanno 2016 - foto 20" loading="lazy"></a>
+<a class="foto" href="eventi/4989903_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/4989903_orig.jpg" alt="Concerto di Capodanno 2016 - foto 21" loading="lazy"></a>
+<a class="foto" href="eventi/5117500_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5117500_orig.jpg" alt="Concerto di Capodanno 2016 - foto 22" loading="lazy"></a>
+<a class="foto" href="eventi/5140821_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5140821_orig.jpg" alt="Concerto di Capodanno 2016 - foto 23" loading="lazy"></a>
+<a class="foto" href="eventi/5165992_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5165992_orig.jpg" alt="Concerto di Capodanno 2016 - foto 24" loading="lazy"></a>
+<a class="foto" href="eventi/5336625_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5336625_orig.jpg" alt="Concerto di Capodanno 2016 - foto 25" loading="lazy"></a>
+<a class="foto" href="eventi/5437705_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5437705_orig.jpg" alt="Concerto di Capodanno 2016 - foto 26" loading="lazy"></a>
+<a class="foto" href="eventi/5633854_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/5633854_orig.jpg" alt="Concerto di Capodanno 2016 - foto 27" loading="lazy"></a>
+<a class="foto" href="eventi/6236552_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/6236552_orig.jpg" alt="Concerto di Capodanno 2016 - foto 28" loading="lazy"></a>
+<a class="foto" href="eventi/6267140_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/6267140_orig.jpg" alt="Concerto di Capodanno 2016 - foto 29" loading="lazy"></a>
+<a class="foto" href="eventi/6409755_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/6409755_orig.jpg" alt="Concerto di Capodanno 2016 - foto 30" loading="lazy"></a>
+<a class="foto" href="eventi/7050170_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/7050170_orig.jpg" alt="Concerto di Capodanno 2016 - foto 31" loading="lazy"></a>
+<a class="foto" href="eventi/7824181_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/7824181_orig.jpg" alt="Concerto di Capodanno 2016 - foto 32" loading="lazy"></a>
+<a class="foto" href="eventi/7999096_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/7999096_orig.jpg" alt="Concerto di Capodanno 2016 - foto 33" loading="lazy"></a>
+<a class="foto" href="eventi/8599524_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/8599524_orig.jpg" alt="Concerto di Capodanno 2016 - foto 34" loading="lazy"></a>
+<a class="foto" href="eventi/8632512_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/8632512_orig.jpg" alt="Concerto di Capodanno 2016 - foto 35" loading="lazy"></a>
+<a class="foto" href="eventi/8994667_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/8994667_orig.jpg" alt="Concerto di Capodanno 2016 - foto 36" loading="lazy"></a>
+<a class="foto" href="eventi/9315749_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9315749_orig.jpg" alt="Concerto di Capodanno 2016 - foto 37" loading="lazy"></a>
+<a class="foto" href="eventi/9449554_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9449554_orig.jpg" alt="Concerto di Capodanno 2016 - foto 38" loading="lazy"></a>
+<a class="foto" href="eventi/9467844_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9467844_orig.jpg" alt="Concerto di Capodanno 2016 - foto 39" loading="lazy"></a>
+<a class="foto" href="eventi/9470312_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9470312_orig.jpg" alt="Concerto di Capodanno 2016 - foto 40" loading="lazy"></a>
+<a class="foto" href="eventi/9628617_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9628617_orig.jpg" alt="Concerto di Capodanno 2016 - foto 41" loading="lazy"></a>
+<a class="foto" href="eventi/9657177_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9657177_orig.jpg" alt="Concerto di Capodanno 2016 - foto 42" loading="lazy"></a>
+<a class="foto" href="eventi/9676234_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9676234_orig.jpg" alt="Concerto di Capodanno 2016 - foto 43" loading="lazy"></a>
+<a class="foto" href="eventi/9767758_orig.jpg" data-gruppo="capodanno-2016"><img src="eventi/9767758_orig.jpg" alt="Concerto di Capodanno 2016 - foto 44" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
     </div>
-  </div>
+  </details>
+</article>
+</section>
 
-  <!-- 2015 -->
+<!-- ===== 2015 ===== -->
+<section class="anno" id="anno-2015">
+<h2>2015</h2>
 
-  <div class="archive-year">
-
-    <div class="archive-year-heading">
-      <h2>2015</h2>
-    </div>
-
-    <div class="events-grid">
-
-      <!-- CAPODANNO 2015 -->
-
-      <article class="event-card">
-
-        <div class="event-content">
-
-          <div class="event-date">1 gennaio 2015 · Concerto</div>
-
-          <h3>Il tradizionale concerto di Capodanno</h3>
-
-          <p>
-            È stato il Corpo Bandistico Municipale “G. Verdi” ad aprire
+<article class="evento" id="capodanno-2015">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/locandina.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">1 gennaio 2015 · Concerto</span>
+        <h3>Il tradizionale concerto di Capodanno</h3>
+        <span class="sintesi">Il nuovo anno con la Banda, gli allievi e i gruppi di musica da camera.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
+            È stato il Corpo Bandistico Municipale “G.&nbsp;Verdi” ad aprire
             ufficialmente il nuovo anno 2015 con il tradizionale concerto
             di Capodanno. Il concerto, organizzato dalla locale banda
-            con il patrocinio del Comune di Alcara Li Fusi, si è svolto
+            con il patrocinio del Comune di Alcara li Fusi, si è svolto
             presso la Chiesa Madre locale.
           </p>
-
-          <p>
+<p>
             Alla classica esecuzione d’ensemble dei brani sinfonici diretti
             come sempre dal M° Michele Saccone, sono state quest’anno
             associate tante ricche e interessanti novità.
           </p>
-
-          <p>
+<p>
             In primis, molto bella ed emozionante è stata la partecipazione
             ed esibizione dei circa 15 emozionatissimi e bravissimi alunni
             della Scuola di Musica della stessa Banda, seguiti dai maestri
             Restifo e Santoro.
           </p>
-
-          <p>
+<p>
             Non sono mancate poi le peculiari esecuzioni di musica da camera,
             che hanno visto la partecipazione di diversi gruppi, composti
             integralmente da musicisti della Banda:
           </p>
-
-          <ul>
+<ul>
             <li>Un gruppo formato da 11 musiciste della banda, accompagnate al sax baritono dal loro maestro M. Saccone;</li>
             <li>Un quartetto di corni (S. Santoro, F. Passalacqua, L. Santoro e A. Mannanici);</li>
             <li>Un gruppo di 6 ottoni (A. Luca, A. Restifo, I. Oriti, M. Restifo, E. Pirronello, G. Calanni M.);</li>
             <li>Un duo fagotto-clarinetto, formato dai maestri Michele Saccone e Sandro Galati;</li>
             <li>I “Bis Acuti”, giovane gruppo musicale alcarese, la cui fama sta pian piano diffondendosi tra i Nebrodi.</li>
           </ul>
-
-          <div class="event-author">
+<div class="event-author">
             Articolo scritto da: Antonina Vaneria.<br>
             Locandina di: Maria Saccone.
           </div>
+<div class="griglia">
+<a class="foto" href="eventi/locandina.jpg" data-gruppo="capodanno-2015"><img src="eventi/locandina.jpg" alt="Concerto di Capodanno 2015 - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/_2804246_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_2804246_orig.jpg" alt="Concerto di Capodanno 2015 - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/_3893788_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_3893788_orig.jpg" alt="Concerto di Capodanno 2015 - foto 3" loading="lazy"></a>
+<a class="foto" href="eventi/_5361487_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_5361487_orig.jpg" alt="Concerto di Capodanno 2015 - foto 4" loading="lazy"></a>
+<a class="foto" href="eventi/_6050784_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_6050784_orig.jpg" alt="Concerto di Capodanno 2015 - foto 5" loading="lazy"></a>
+<a class="foto" href="eventi/_6731719_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_6731719_orig.jpg" alt="Concerto di Capodanno 2015 - foto 6" loading="lazy"></a>
+<a class="foto" href="eventi/_7118333_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_7118333_orig.jpg" alt="Concerto di Capodanno 2015 - foto 7" loading="lazy"></a>
+<a class="foto" href="eventi/_7128564_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_7128564_orig.jpg" alt="Concerto di Capodanno 2015 - foto 8" loading="lazy"></a>
+<a class="foto" href="eventi/_7255406_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_7255406_orig.jpg" alt="Concerto di Capodanno 2015 - foto 9" loading="lazy"></a>
+<a class="foto" href="eventi/_8399312_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/_8399312_orig.jpg" alt="Concerto di Capodanno 2015 - foto 10" loading="lazy"></a>
+<a class="foto" href="eventi/4394768_orig.jpg" data-gruppo="capodanno-2015"><img src="eventi/4394768_orig.jpg" alt="Concerto di Capodanno 2015 - foto 11" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
 
-        </div>
-
-        <div id="gallery2015" class="event-gallery"></div>
-
-      </article>
-
-      <!-- SULLE NOTE DEL RICORDO -->
-
-      <article class="event-card">
-
-        <div class="event-content">
-
-          <div class="event-date">23 agosto 2015 · Concerto commemorativo</div>
-
-          <h3>Sulle Note del Ricordo</h3>
-
-          <p>
+<article class="evento" id="sulle-note-del-ricordo-2015">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/30anni.png" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">23 agosto 2015 · Concerto commemorativo</span>
+        <h3>Sulle Note del Ricordo</h3>
+        <span class="sintesi">Concerto in ricordo del maestro Gaetano Patroniti.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
             In occasione del 30° anno dall’ultimo concerto diretto dal maestro
             Gaetano Patroniti, alcarese, diplomatosi in Oboe nel 1976 a Firenze
             e morto prematuramente nel gennaio del 1986, all’età di 36 anni,
-            il Corpo Bandistico Municipale G. Verdi, col patrocinio del Comune
-            di Alcara Li Fusi e della famiglia Patroniti, ha organizzato un
+            il Corpo Bandistico Municipale G.&nbsp;Verdi, col patrocinio del Comune
+            di Alcara li Fusi e della famiglia Patroniti, ha organizzato un
             ambizioso concerto musicale denominato “Sulle Note del Ricordo”,
             che si è svolto domenica 23 agosto 2015 alle ore 21.30 in Chiesa
-            Madre ad Alcara Li Fusi.
+            Madre ad Alcara li Fusi.
           </p>
-
-          <a class="event-link"
-             href="https://corpobandisticomunicipalealcara.weebly.com/23082015-concerto-in-ricordo-del-mdeg-g-patroniti.html"
-             target="_blank"
-             rel="noopener noreferrer">
-            Approfondisci l'evento →
-          </a>
-
-        </div>
-
-        <div id="galleryNote2015" class="event-gallery"></div>
-
-      </article>
-
+<div class="griglia">
+<a class="foto" href="eventi/30anni.png" data-gruppo="sulle-note-del-ricordo-2015"><img src="eventi/30anni.png" alt="Locandina Sulle Note del Ricordo" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://corpobandisticomunicipalealcara.weebly.com/23082015-concerto-in-ricordo-del-mdeg-g-patroniti.html" target="_blank" rel="noopener noreferrer">Articolo completo sul vecchio sito ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
     </div>
-  </div>
+  </details>
+</article>
+</section>
 
-  <!-- 2014 -->
+<!-- ===== 2014 ===== -->
+<section class="anno" id="anno-2014">
+<h2>2014</h2>
 
-  <div class="archive-year">
-
-    <div class="archive-year-heading">
-      <h2>2014</h2>
-    </div>
-
-    <div class="events-grid">
-
-      <article class="event-card">
-
-        <div class="event-content">
-
-          <div class="event-date">8 ottobre 2014 · Città del Vaticano</div>
-
-          <h3>La Banda Municipale di Alcara Li Fusi in udienza da Papa Francesco</h3>
-
-          <p>
+<article class="evento" id="udienza-papa-francesco-2014">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/papa.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">8 ottobre 2014 · Città del Vaticano</span>
+        <h3>La Banda Municipale di Alcara li Fusi in udienza da Papa Francesco</h3>
+        <span class="sintesi">La Banda in Piazza San Pietro.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
             Emozionante ed esaltante!!!! Con queste poche parole si possono
             riassumere le forti sensazioni vissute dai componenti della Banda
-            Municipale “G. Verdi” di Alcara Li Fusi che hanno preso parte al
+            Municipale “G.&nbsp;Verdi” di Alcara li Fusi che hanno preso parte al
             viaggio per assistere all’udienza che Papa Francesco ha tenuto
             mercoledì 8 ottobre 2014 in Piazza San Pietro, nello Stato del Vaticano.
           </p>
+<div class="griglia">
+<a class="foto" href="eventi/papa.jpg" data-gruppo="udienza-papa-francesco-2014"><img src="eventi/papa.jpg" alt="Udienza da Papa Francesco" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://corpobandisticomunicipalealcara.weebly.com/08102014-la-banda-municipale-in-udienza-da-papa-francesco.html" target="_blank" rel="noopener noreferrer">Articolo completo sul vecchio sito ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
 
-          <a class="event-link"
-             href="https://corpobandisticomunicipalealcara.weebly.com/08102014-la-banda-municipale-in-udienza-da-papa-francesco.html"
-             target="_blank"
-             rel="noopener noreferrer">
-            Leggi il racconto e guarda la fotogallery →
-          </a>
-
-        </div>
-
-        <div id="galleryPapa2014" class="event-gallery"></div>
-
-      </article>
-
-      <article class="event-card">
-
-        <div class="event-content">
-
-          <div class="event-date">4 novembre 2014 · Commemorazione</div>
-
-          <h3>Alcara Li Fusi e la sua Banda Municipale celebrano il centenario della Grande Guerra</h3>
-
-          <p>
+<article class="evento" id="centenario-grande-guerra-2014">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/100anniguerra.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">4 novembre 2014 · Commemorazione</span>
+        <h3>Alcara li Fusi e la sua Banda Municipale celebrano il centenario della Grande Guerra</h3>
+        <span class="sintesi">La giornata dell'Unità Nazionale e delle Forze Armate.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
             04 Novembre 2014. Nella giornata dell’Unità Nazionale e della Festa
-            delle Forze Armate, Alcara Li Fusi ha dedicato un intero pomeriggio
+            delle Forze Armate, Alcara li Fusi ha dedicato un intero pomeriggio
             al ricordo degli eventi che hanno contraddistinto e segnato le fasi
             del grande conflitto mondiale del ’14-’18, con testimonianze inedite
             “scovate” negli archivi pubblici e privati, e per la prima volta resi noti.
           </p>
-
-          <p>
+<p>
             Alla manifestazione hanno preso parte gli alunni di ogni ordine e grado
-            della scuola locale; l’evento è stato patrocinato dal Comune di Alcara
-            Li Fusi ed interamente organizzato dalla locale Banda Municipale “G. Verdi”,
+            della scuola locale; l’evento è stato patrocinato dal Comune di Alcara li Fusi ed interamente organizzato dalla locale Banda Municipale “G.&nbsp;Verdi”,
             mirabilmente condotta dal Maestro Michele Saccone.
           </p>
-
-          <a class="event-link"
-             href="https://corpobandisticomunicipalealcara.weebly.com/04112014-commemorazione-dei-caduti-e-del-100deg-anno-dallinizio-della-grande-guerra.html"
-             target="_blank"
-             rel="noopener noreferrer">
-            Leggi l'articolo originale →
-          </a>
-
-        </div>
-
-        <div id="galleryGuerra2014" class="event-gallery"></div>
-
-      </article>
-
+<div class="griglia">
+<a class="foto" href="eventi/100anniguerra.jpg" data-gruppo="centenario-grande-guerra-2014"><img src="eventi/100anniguerra.jpg" alt="Locandina del 4 novembre 2014" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://corpobandisticomunicipalealcara.weebly.com/04112014-commemorazione-dei-caduti-e-del-100deg-anno-dallinizio-della-grande-guerra.html" target="_blank" rel="noopener noreferrer">Articolo completo sul vecchio sito ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
     </div>
-  </div>
+  </details>
+</article>
+</section>
 
-  <!-- 2011 -->
+<!-- ===== 2011 ===== -->
+<section class="anno" id="anno-2011">
+<h2>2011</h2>
 
-  <div class="archive-year">
+<article class="evento" id="centenario-2011">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/100anni.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">1911 – 2011 · Centenario</span>
+        <h3>Il Centenario del Corpo Bandistico Municipale “G.&nbsp;Verdi”</h3>
+        <span class="sintesi">Cento anni di musica: i festeggiamenti del 14 agosto 2011 e la mostra storica.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>Cento anni di musica, tradizione, impegno e passione. Un traguardo importante che racconta la storia del Corpo Bandistico Municipale “G.&nbsp;Verdi” e il legame profondo con la comunità di Alcara li Fusi.</p>
+<p>Dal 1911, generazioni di musicisti hanno contribuito a mantenere viva questa realtà, accompagnando la vita del paese e tramandando l'amore per la musica.</p>
+<h4>I festeggiamenti del 100° anno dalla fondazione</h4>
+<p>
+                    Nel 2011, ricorrendo il 100° anno dalla fondazione,
+                    <strong>la Banda Municipale Alcarese ha organizzato una serie di eventi</strong>
+                    che hanno visto la partecipazione degli attuali e degli ex componenti
+                    della Banda, nonché quella di tutta la comunità.
+                </p>
 
-    <div class="archive-year-heading">
-      <h2>2011</h2>
+                <p>
+                    Nella giornata del 14 agosto 2011, è stata organizzata una
+                    <strong>mostra</strong> <em>(foto di seguito)</em> con documenti inediti,
+                    strumenti musicali, divise d'ordinanza e foto relative alla Banda
+                    e alla sua storia centenaria.
+                </p>
+
+                <p>
+                    Nel pomeriggio è stata celebrata, dall'arciprete don Guido Passalacqua,
+                    una partecipata
+                    <strong>S. Messa di commemorazione per i musicanti defunti e di buon
+                    auspicio ed augurio per un roseo avvenire della Banda stessa.</strong>
+                </p>
+
+                <p>
+                    Molto successo ha avuto subito dopo la
+                    <strong>sfilata della Banda, composta per l'occasione dagli attuali
+                    e da molti ex componenti</strong>, che lungo le vie del paese si è
+                    esibita suonando marce sinfoniche e militari e trasmettendo al paese
+                    un gioioso ed emozionante clima di festa.
+                </p>
+
+                <p>
+                    Il <em>clou</em> dei festeggiamenti si è svolto in serata, quando la
+                    Banda Municipale si è esibita in un
+                    <strong>concerto di musica classica</strong> molto seguito ed apprezzato.
+                    In conclusione, oltre ai saluti e ai ringraziamenti delle istituzioni
+                    e del Maestro Saccone, sono state consegnate le targhe ricordo e gli
+                    attestati a tutti i musicisti presenti ed ai familiari di quelli
+                    scomparsi e che nei 100 anni avevano fatto parte della Banda.
+                </p>
+<p class="firma">Articolo scritto da: <strong>Antonina Vaneria</strong></p>
+<h4>Le immagini del Centenario</h4>
+<div class="griglia">
+<a class="foto" href="eventi/centenario/centenario%20locandina.jpg" data-gruppo="centenario"><img src="eventi/centenario/centenario%20locandina.jpg" alt="Centenario della Banda - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/1650475_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/1650475_orig.jpg" alt="Centenario della Banda - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/2813954_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/2813954_orig.jpg" alt="Centenario della Banda - foto 3" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/4024987_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/4024987_orig.jpg" alt="Centenario della Banda - foto 4" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/4256543_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/4256543_orig.jpg" alt="Centenario della Banda - foto 5" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/4485935_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/4485935_orig.jpg" alt="Centenario della Banda - foto 6" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/4722156_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/4722156_orig.jpg" alt="Centenario della Banda - foto 7" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/5128359_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/5128359_orig.jpg" alt="Centenario della Banda - foto 8" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/5346372_orig%20%281%29.jpg" data-gruppo="centenario"><img src="eventi/centenario/5346372_orig%20%281%29.jpg" alt="Centenario della Banda - foto 9" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/5346372_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/5346372_orig.jpg" alt="Centenario della Banda - foto 10" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/5369693_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/5369693_orig.jpg" alt="Centenario della Banda - foto 11" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/5673015_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/5673015_orig.jpg" alt="Centenario della Banda - foto 12" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7079520_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/7079520_orig.jpg" alt="Centenario della Banda - foto 13" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7650424_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/7650424_orig.jpg" alt="Centenario della Banda - foto 14" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/8449046_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/8449046_orig.jpg" alt="Centenario della Banda - foto 15" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/9514479_orig.jpg" data-gruppo="centenario"><img src="eventi/centenario/9514479_orig.jpg" alt="Centenario della Banda - foto 16" loading="lazy"></a>
+</div>
+<h4>La mostra del 14 agosto 2011</h4>
+<p>
+                Nella giornata del 14 agosto 2011, presso i locali della società agricola,
+                è stata <strong>allestita una mostra con documenti inediti, strumenti musicali,
+                divise d'ordinanza e foto relative alla Banda e alla sua storia centenaria</strong>.
+                La mostra è stata curata dai componenti:
+                <em>Giuseppe Mannanici, Gianluca Papa, Maria Saccone, Massimo Spinello.</em>
+            </p>
+<div class="griglia">
+<a class="foto" href="eventi/centenario/85847_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/85847_orig.jpg" alt="Mostra del Centenario - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/728733_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/728733_orig.jpg" alt="Mostra del Centenario - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/2113029_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/2113029_orig.jpg" alt="Mostra del Centenario - foto 3" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/2991254_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/2991254_orig.jpg" alt="Mostra del Centenario - foto 4" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3072464_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3072464_orig.jpg" alt="Mostra del Centenario - foto 5" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3138276_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3138276_orig.jpg" alt="Mostra del Centenario - foto 6" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3258776_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3258776_orig.jpg" alt="Mostra del Centenario - foto 7" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3730924_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3730924_orig.jpg" alt="Mostra del Centenario - foto 8" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3805266_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3805266_orig.jpg" alt="Mostra del Centenario - foto 9" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/3923945_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/3923945_orig.jpg" alt="Mostra del Centenario - foto 10" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/4779491_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/4779491_orig.jpg" alt="Mostra del Centenario - foto 11" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/6672271_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/6672271_orig.jpg" alt="Mostra del Centenario - foto 12" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/6871228_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/6871228_orig.jpg" alt="Mostra del Centenario - foto 13" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/6934240_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/6934240_orig.jpg" alt="Mostra del Centenario - foto 14" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7143636_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/7143636_orig.jpg" alt="Mostra del Centenario - foto 15" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7168842_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/7168842_orig.jpg" alt="Mostra del Centenario - foto 16" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7830085_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/7830085_orig.jpg" alt="Mostra del Centenario - foto 17" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/7834361_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/7834361_orig.jpg" alt="Mostra del Centenario - foto 18" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/8144119_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/8144119_orig.jpg" alt="Mostra del Centenario - foto 19" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/8255891_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/8255891_orig.jpg" alt="Mostra del Centenario - foto 20" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/8392483_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/8392483_orig.jpg" alt="Mostra del Centenario - foto 21" loading="lazy"></a>
+<a class="foto" href="eventi/centenario/8872252_orig.jpg" data-gruppo="mostra"><img src="eventi/centenario/8872252_orig.jpg" alt="Mostra del Centenario - foto 22" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        <a class="bottone" href="https://corpobandisticomunicipalealcara.weebly.com/1911-2011-i-100-anni-dalla-fondazione-del-corpo-bandistico-municipale-alcarese.html" target="_blank" rel="noopener noreferrer">Pagina del vecchio sito ↗</a>
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
     </div>
+  </details>
+</article>
+</section>
 
-    <div class="events-grid">
+<!-- ===== 1991 ===== -->
+<section class="anno" id="anno-1991">
+<h2>1991</h2>
 
-      <article class="event-card full">
-
-        <div class="event-content">
-
-          <div class="event-date">1911 – 2011 · Centenario</div>
-
-          <h3>Il Centenario del Corpo Bandistico Municipale “G. Verdi”</h3>
-
-          <p>
-            Cento anni di musica, tradizione, impegno e passione.
-            Un traguardo importante che racconta la storia del Corpo
-            Bandistico Municipale “G. Verdi” e il legame profondo con
-            la comunità di Alcara Li Fusi.
-          </p>
-
-          <p>
-            Dal 1911, generazioni di musicisti hanno contribuito a mantenere
-            viva questa realtà, accompagnando la vita del paese e tramandando
-            l'amore per la musica.
-          </p>
-
-          <a class="event-link" href="eventi/centenario/index.html">
-            Scopri il centenario →
-          </a>
-
-        </div>
-
-        <div id="galleryCentenario" class="event-gallery"></div>
-
-      </article>
-
-    </div>
-  </div>
-
-  <!-- 1991 -->
-
-  <div class="archive-year">
-
-    <div class="archive-year-heading">
-      <h2>1991</h2>
-    </div>
-
-    <div class="events-grid">
-
-      <article class="event-card full">
-
-        <div class="event-content">
-
-          <div class="event-date">22 novembre 1991 · Santo Stefano di Camastra</div>
-
-          <h3>Raduno bandistico per la Festa di Santa Cecilia</h3>
-
-          <p>
+<article class="evento" id="raduno-santa-cecilia-1991">
+  <details>
+    <summary>
+      <span class="copertina video" aria-hidden="true">▶<small>Video</small></span>
+      <span class="riassunto">
+        <span class="data">22 novembre 1991 · Santo Stefano di Camastra</span>
+        <h3>Raduno bandistico per la Festa di Santa Cecilia</h3>
+        <span class="sintesi">Il video della giornata a Santo Stefano di Camastra, con altre tre bande.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
             Un emozionante video di una bella giornata di festa e di musica
             trascorsa insieme ad altre 3 bande nel 1991, a Santo Stefano di Camastra,
             in occasione della festa di Santa Cecilia.
           </p>
-
-          <p>
+<p>
             La Musica e la vita bandistica sono meravigliose, perché ti portano
             a vivere 1000 esperienze di confronto e di emozioni diverse e sempre nuove,
             specialmente per i giovanissimi. E si riesce a comunicare, con passione,
             condivisione ed allegria, tramite un unico, globale ed imparagonabile
             linguaggio, quello della Musica 🎼🎶❤️.
           </p>
-
-          <p>
-            Cliccando sul video a fianco, potrete vedere e sentire la nostra banda
+<p>
+            Cliccando sul video qui sotto, potrete vedere e sentire la nostra banda
             mentre suona durante la sfilata e la processione, in particolare dal
             minuto 12.00 al minuto 13.00, dal minuto 22.00 al 23.00, dal 30.44
             al 31.52, dal 37.35 al 42.38.
           </p>
-
-          <p>
+<p>
             Invece, dal minuto 54.00 al minuto 01.12.25 si può assistere
             all'esibizione serale della nostra Banda, diretta inizialmente
             dal nostro caro e storico capobanda don Pippo e subito dopo dal
             nostro grande maestro direttore Michele Saccone.
           </p>
-
-          <p>Buona visione 😉</p>
-
-          <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;margin-top:25px;background:var(--navy-deep);">
+<p>Buona visione 😉</p>
+<div class="video-box">
             <iframe
               src="https://www.youtube-nocookie.com/embed/EVXCxlZAIpg?start=720"
               title="Raduno bandistico a Santo Stefano di Camastra nel 1991"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-              style="position:absolute;inset:0;width:100%;height:100%;border:0;">
+              allowfullscreen>
             </iframe>
-          </div>
-
-        </div>
-
-      </article>
-
-    </div>
-  </div>
-
-  <!-- 80° ANNIVERSARIO -->
-
-  <div class="archive-year">
-
-    <div class="archive-year-heading">
-      <h2>80° anniversario</h2>
-    </div>
-
-    <div class="events-grid">
-
-      <article class="event-card full">
-
-        <div class="event-content">
-
-          <div class="event-date">Archivio storico</div>
-
-          <h3>L'ottantesimo anniversario della Banda</h3>
-
-          <p>
-            Un ricordo importante della storia del Corpo Bandistico Municipale
-            “G. Verdi”, attraverso fotografie e documenti che testimoniano
-            il percorso della Banda e il suo ruolo nella comunità.
-          </p>
-
-        </div>
-
-        <div id="galleryOttantesimo" class="event-gallery"></div>
-
-      </article>
-
-    </div>
-  </div>
-
 </div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
 </section>
 
-<!-- FOOTER -->
+<!-- ===== 80° anniversario ===== -->
+<section class="anno" id="anno-80">
+<h2>80° anniversario</h2>
+
+<article class="evento" id="ottantesimo-anniversario">
+  <details>
+    <summary>
+      <img class="copertina" src="eventi/80%201.jpg" alt="" loading="lazy">
+      <span class="riassunto">
+        <span class="data">Archivio storico</span>
+        <h3>L'ottantesimo anniversario della Banda</h3>
+        <span class="sintesi">Fotografie e documenti dell'ottantesimo anniversario.</span>
+        <span class="apri"></span>
+      </span>
+    </summary>
+    <div class="dettagli">
+<p>
+            Un ricordo importante della storia del Corpo Bandistico Municipale
+            “G.&nbsp;Verdi”, attraverso fotografie e documenti che testimoniano
+            il percorso della Banda e il suo ruolo nella comunità.
+          </p>
+<div class="griglia">
+<a class="foto" href="eventi/80%201.jpg" data-gruppo="ottantesimo"><img src="eventi/80%201.jpg" alt="Ottantesimo anniversario - foto 1" loading="lazy"></a>
+<a class="foto" href="eventi/80%202.jpg" data-gruppo="ottantesimo"><img src="eventi/80%202.jpg" alt="Ottantesimo anniversario - foto 2" loading="lazy"></a>
+<a class="foto" href="eventi/80%203.jpg" data-gruppo="ottantesimo"><img src="eventi/80%203.jpg" alt="Ottantesimo anniversario - foto 3" loading="lazy"></a>
+<a class="foto" href="eventi/attestato-80-banda_orig.jpg" data-gruppo="ottantesimo"><img src="eventi/attestato-80-banda_orig.jpg" alt="Ottantesimo anniversario - foto 4" loading="lazy"></a>
+</div>
+      <div class="azioni">
+        
+        <button type="button" class="bottone chiaro condividi">Copia il link dell'evento</button>
+        <button type="button" class="bottone chiaro chiudi-evento">Chiudi ▲</button>
+      </div>
+    </div>
+  </details>
+</article>
+</section>
+</div>
+
+</main>
+
+<dialog id="lightbox" aria-label="Fotografia ingrandita">
+  <button type="button" class="chiudi" aria-label="Chiudi">×</button>
+  <button type="button" class="prec" aria-label="Foto precedente">❮</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="succ" aria-label="Foto successiva">❯</button>
+</dialog>
 
 <footer>
-  <strong>Corpo Bandistico Municipale “G. Verdi”</strong>
+
+  <p>
+    <strong>Corpo Bandistico Municipale “G.&nbsp;Verdi”</strong>
+  </p>
+
   <div class="footer-line"></div>
-  <div>Associazione Musicale Alcarese · Alcara Li Fusi · Dal 1911</div>
-  <p>© 2026 Corpo Bandistico Municipale “G. Verdi”</p>
+
+  <p>
+    © <span data-anno>2026</span> Associazione Musicale Alcarese – Alcara li Fusi, Messina
+  </p>
+
+  <p>Dal 1911, musica e tradizione.</p>
+
+  <p>
+    Sito web creato e curato da Antonina Vaneria
+    e dai Responsabili della Comunicazione del Direttivo.
+  </p>
+
 </footer>
-
-<!-- LIGHTBOX -->
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ingrandita">
-
-  <button class="lightbox-close" id="closeLightbox" aria-label="Chiudi">
-    &times;
-  </button>
-
-  <button class="lightbox-arrow lightbox-prev" id="prevPhoto" aria-label="Foto precedente">
-    &#8249;
-  </button>
-
-  <div class="lightbox-content">
-    <img id="lightboxImage" src="" alt="">
-  </div>
-
-  <button class="lightbox-arrow lightbox-next" id="nextPhoto" aria-label="Foto successiva">
-    &#8250;
-  </button>
-
-  <div class="lightbox-position" id="lightboxPosition"></div>
-
-</div>
 
 <script>
 /* MENU MOBILE */
@@ -1367,253 +1211,122 @@ footer strong {
 const menuButton = document.getElementById("menuButton");
 const mainNav = document.getElementById("mainNav");
 
-menuButton.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", isOpen);
-  menuButton.textContent = isOpen ? "CHIUDI ×" : "MENU ☰";
-});
-
-/*
-  LE FOTO VENGONO CARICATE DAL REPOSITORY GITHUB.
-  In questo modo non dipendono dal percorso relativo
-  della pagina GitHub Pages.
-*/
-
-const IMAGE_BASE =
-  "https://raw.githubusercontent.com/bandaalcara/sitofinale-banda/main/eventi/";
-
-function imageUrl(filename) {
-  return IMAGE_BASE + encodeURIComponent(filename);
+function setMenu(isOpen) {
+  mainNav.classList.toggle("open", isOpen);
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.textContent = isOpen ? "CHIUDI ✕" : "MENU ☰";
 }
 
-/* GALLERIE */
+menuButton.addEventListener("click", () => {
+  setMenu(!mainNav.classList.contains("open"));
+});
 
-const galleries = {
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setMenu(false));
+});
 
-  gallery2016: [
-    "locandinacapodanno.jpg",
-    "254643_orig.jpg",
-    "281103_orig.jpg",
-    "658748_orig.jpg",
-    "1542657_orig.jpg",
-    "1696327_orig.jpg",
-    "1738303_orig.jpg",
-    "1936885_orig.jpg",
-    "2058060_orig.jpg",
-    "2574501_orig.jpg",
-    "2793652_orig.jpg",
-    "2888337_orig.jpg",
-    "2980743_orig.jpg",
-    "3398054_orig.jpg",
-    "3418086_orig.jpg",
-    "3461745_orig.jpg",
-    "3472053_orig.jpg",
-    "3869317_orig.jpg",
-    "4252582_orig.jpg",
-    "4985912_orig.jpg",
-    "4989903_orig.jpg",
-    "5117500_orig.jpg",
-    "5140821_orig.jpg",
-    "5165992_orig.jpg",
-    "5336625_orig.jpg",
-    "5437705_orig.jpg",
-    "5633854_orig.jpg",
-    "6236552_orig.jpg",
-    "6267140_orig.jpg",
-    "6409755_orig.jpg",
-    "7050170_orig.jpg",
-    "7824181_orig.jpg",
-    "7999096_orig.jpg",
-    "8599524_orig.jpg",
-    "8632512_orig.jpg",
-    "8994667_orig.jpg",
-    "9315749_orig.jpg",
-    "9449554_orig.jpg",
-    "9467844_orig.jpg",
-    "9470312_orig.jpg",
-    "9628617_orig.jpg",
-    "9657177_orig.jpg",
-    "9676234_orig.jpg",
-    "9767758_orig.jpg"
-  ],
+document.documentElement.classList.add("menu-js");
 
-  gallery2015: [
-    "_2804246_orig.jpg",
-    "_3893788_orig.jpg",
-    "_5361487_orig.jpg",
-    "_6050784_orig.jpg",
-    "_6731719_orig.jpg",
-    "_7118333_orig.jpg",
-    "_7128564_orig.jpg",
-    "_7255406_orig.jpg",
-    "_8399312_orig.jpg",
-    "4394768_orig.jpg",
-    "locandina.jpg"
-  ],
+/* ANNI AGGIORNATI IN AUTOMATICO */
 
-  galleryNote2015: [
-    "30anni.png"
-  ],
+const currentYear = new Date().getFullYear();
 
-  galleryPapa2014: [
-    "papa.jpg"
-  ],
+document.querySelectorAll("[data-anno]").forEach(element => {
+  element.textContent = currentYear;
+});
 
-  galleryGuerra2014: [
-    "100anniguerra.jpg"
-  ],
+document.querySelectorAll("[data-anni]").forEach(element => {
+  element.textContent = currentYear - 1911;
+});
 
-  galleryCentenario: [
-    "100 anni.jpg"
-  ],
+/* FOTO INGRANDITE */
 
-  galleryOttantesimo: [
-    "80 1.jpg",
-    "80 2.jpg",
-    "80 3.jpg",
-    "attestato-80-banda_orig.jpg"
-  ]
+const box = document.getElementById("lightbox");
+const boxImg = box.querySelector("img");
+let gruppo = [];
+let indice = 0;
 
-};
+function mostra(i) {
+  indice = (i + gruppo.length) % gruppo.length;
+  const img = gruppo[indice].querySelector("img");
+  boxImg.src = gruppo[indice].href;
+  boxImg.alt = img.alt;
+  box.querySelector("figcaption").textContent =
+    img.alt + (gruppo.length > 1 ? " · " + (indice + 1) + " / " + gruppo.length : "");
+  box.querySelectorAll(".prec, .succ").forEach(b => b.hidden = gruppo.length < 2);
+}
 
-/* CREA LE GALLERIE */
-
-function createGallery(containerId, files) {
-
-  const container = document.getElementById(containerId);
-
-  if (!container) return;
-
-  files.forEach((filename, index) => {
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "gallery-button";
-
-    button.setAttribute("aria-label", "Apri fotografia " + (index + 1));
-
-    const img = document.createElement("img");
-    img.src = imageUrl(filename);
-    img.alt = filename.replaceAll("_", " ").replaceAll(".jpg", "");
-    img.loading = index === 0 ? "eager" : "lazy";
-    img.decoding = "async";
-
-    img.onerror = function() {
-      button.style.display = "none";
-      console.warn("Immagine non trovata nel repository:", filename);
-    };
-
-    button.appendChild(img);
-
-    button.addEventListener("click", () => {
-      openLightbox(containerId, index);
+if (typeof box.showModal === "function") {
+  document.querySelectorAll(".foto").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      gruppo = [...document.querySelectorAll('.foto[data-gruppo="' + link.dataset.gruppo + '"]')];
+      mostra(gruppo.indexOf(link));
+      box.showModal();
+      document.body.style.overflow = "hidden";
     });
+  });
+}
 
-    container.appendChild(button);
+box.querySelector(".chiudi").addEventListener("click", () => box.close());
+box.querySelector(".prec").addEventListener("click", () => mostra(indice - 1));
+box.querySelector(".succ").addEventListener("click", () => mostra(indice + 1));
+box.addEventListener("click", event => { if (event.target === box) box.close(); });
+box.addEventListener("close", () => document.body.style.overflow = "");
+box.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") mostra(indice - 1);
+  if (event.key === "ArrowRight") mostra(indice + 1);
+});
 
+let inizioX = 0;
+box.addEventListener("touchstart", e => inizioX = e.changedTouches[0].clientX, { passive: true });
+box.addEventListener("touchend", e => {
+  const spostamento = e.changedTouches[0].clientX - inizioX;
+  if (gruppo.length > 1 && Math.abs(spostamento) > 50) mostra(indice + (spostamento < 0 ? 1 : -1));
+}, { passive: true });
+
+/* EVENTI APRIBILI E LINK DIRETTI (eventi.html#nome-evento) */
+
+const eventi = document.querySelectorAll(".evento");
+
+function apriDaIndirizzo() {
+  const scheda = document.getElementById(location.hash.slice(1));
+  if (scheda && scheda.classList.contains("evento")) {
+    scheda.querySelector("details").open = true;
+    scheda.scrollIntoView();
+  }
+}
+
+eventi.forEach(scheda => {
+  const dettagli = scheda.querySelector("details");
+  const indirizzo = () => location.href.split("#")[0] + "#" + scheda.id;
+
+  dettagli.addEventListener("toggle", () => {
+    if (!dettagli.open) {
+      /* ferma il video quando la scheda si chiude */
+      dettagli.querySelectorAll("iframe").forEach(video => video.src = video.getAttribute("src"));
+    }
   });
 
-}
+  scheda.querySelector(".chiudi-evento").addEventListener("click", () => {
+    dettagli.open = false;
+    scheda.scrollIntoView({ block: "start" });
+    dettagli.querySelector("summary").focus({ preventScroll: true });
+  });
 
-/* INIZIALIZZA LE GALLERIE */
-
-createGallery("gallery2016", galleries.gallery2016);
-createGallery("gallery2015", galleries.gallery2015);
-createGallery("galleryNote2015", galleries.galleryNote2015);
-createGallery("galleryPapa2014", galleries.galleryPapa2014);
-createGallery("galleryGuerra2014", galleries.galleryGuerra2014);
-createGallery("galleryCentenario", galleries.galleryCentenario);
-createGallery("galleryOttantesimo", galleries.galleryOttantesimo);
-
-/* LIGHTBOX */
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxPosition = document.getElementById("lightboxPosition");
-
-let activeGallery = "";
-let activeIndex = 0;
-
-function openLightbox(galleryName, index) {
-
-  activeGallery = galleryName;
-  activeIndex = index;
-
-  updateLightbox();
-
-  lightbox.classList.add("open");
-  document.body.style.overflow = "hidden";
-
-}
-
-function updateLightbox() {
-
-  const files = galleries[activeGallery];
-
-  if (!files || !files.length) return;
-
-  lightboxImage.src = imageUrl(files[activeIndex]);
-  lightboxImage.alt = files[activeIndex];
-
-  lightboxPosition.textContent =
-    "Foto " + (activeIndex + 1) + " di " + files.length;
-
-}
-
-function closeLightbox() {
-
-  lightbox.classList.remove("open");
-  lightboxImage.src = "";
-  document.body.style.overflow = "";
-
-}
-
-function previousPhoto() {
-
-  const files = galleries[activeGallery];
-
-  if (!files || !files.length) return;
-
-  activeIndex = (activeIndex - 1 + files.length) % files.length;
-
-  updateLightbox();
-
-}
-
-function nextPhoto() {
-
-  const files = galleries[activeGallery];
-
-  if (!files || !files.length) return;
-
-  activeIndex = (activeIndex + 1) % files.length;
-
-  updateLightbox();
-
-}
-
-document.getElementById("closeLightbox")
-  .addEventListener("click", closeLightbox);
-
-document.getElementById("prevPhoto")
-  .addEventListener("click", previousPhoto);
-
-document.getElementById("nextPhoto")
-  .addEventListener("click", nextPhoto);
-
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) closeLightbox();
+  const copia = scheda.querySelector(".condividi");
+  copia.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(indirizzo());
+      copia.textContent = "Link copiato ✓";
+    } catch (errore) {
+      window.prompt("Copia questo link:", indirizzo());
+    }
+  });
 });
 
-document.addEventListener("keydown", event => {
-
-  if (!lightbox.classList.contains("open")) return;
-
-  if (event.key === "Escape") closeLightbox();
-  if (event.key === "ArrowLeft") previousPhoto();
-  if (event.key === "ArrowRight") nextPhoto();
-
-});
+window.addEventListener("hashchange", apriDaIndirizzo);
+window.addEventListener("load", apriDaIndirizzo);
 </script>
 
 </body>
